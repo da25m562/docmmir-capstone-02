@@ -64,3 +64,4 @@ For the live demo, check the "Capstone_Demo_01" and "Capstone_Demo_02" notebooks
 ## Reference
 
 *DocMMIR: A Framework for Document Multi-modal Information Retrieval*, Findings of EMNLP 2025 (arXiv:2505.19312).
+
