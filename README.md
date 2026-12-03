@@ -55,7 +55,7 @@ All three routes produce the same artifacts in `workdir/`; pick the one that mat
 ### A. CPU laptop (Python ≥ 3.10)
 
 ```bash
-git clone https://github.com/da25m562/docmmir-capstone && cd docmmir-capstone
+git clone https://github.com/da25m562/docmmir-capstone-02 && cd docmmir-capstone
 python -m venv .venv && source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -e ".[dev]"
 make test                                                # offline smoke tests (synthetic data, stub encoders)
@@ -71,7 +71,7 @@ measured it on your machine); run the pipeline once *before* the demo.
 `Runtime → Change runtime type → T4 GPU`, then in a notebook:
 
 ```python
-!git clone https://github.com/da25m562/docmmir-capstone && cd docmmir-capstone && pip install -q -e .
+!git clone https://github.com/da25m562/docmmir-capstone-02 && cd docmmir-capstone && pip install -q -e .
 %cd docmmir-capstone
 !docmmir all --preset t4 --workdir /content/workdir --update-readme README.md
 ```
