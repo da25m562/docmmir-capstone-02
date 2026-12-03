@@ -1,0 +1,11 @@
+.git
+workdir
+results/*.csv
+__pycache__
+*.pyc
+.pytest_cache
+*.egg-info
+build
+dist
+tests
+.github

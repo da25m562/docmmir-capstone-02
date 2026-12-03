@@ -1,0 +1,26 @@
+# CPU:  docker compose run --rm docmmir all --preset laptop
+#       docker compose run --rm docmmir demo
+# GPU:  docker compose --profile gpu run --rm docmmir-gpu all
+services:
+  docmmir:
+    build: .
+    image: docmmir-capstone:latest
+    stdin_open: true
+    tty: true
+    volumes:
+      - ./workdir:/data/workdir        # corpus, features, models, results (persist between runs)
+      - hfcache:/opt/hf                # Hugging Face cache: parquet metadata is downloaded only once
+
+  docmmir-gpu:
+    extends: docmmir
+    profiles: ["gpu"]
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+volumes:
+  hfcache:
